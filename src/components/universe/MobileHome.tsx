@@ -213,7 +213,11 @@ export default function MobileHome() {
 
   return (
     <div className="mobile-site" ref={root}>
-      <div className="mobile-sky" aria-hidden="true" />
+      <div className="mobile-sky" aria-hidden="true">
+        <span className="shooting-star" />
+        <span className="shooting-star" />
+        <span className="shooting-star" />
+      </div>
       <MobileHeader />
       <section id="arrival" className="mobile-hero">
         <div className="mobile-tag"><Sparkles size={15} /> Creative agency</div>

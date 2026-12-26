@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="12 21 232 232">
+  <!-- The dark edge keeps the white DigiBuzz mark visible over bright footage. -->
+  <g stroke="#130d20" stroke-width="12" paint-order="stroke" stroke-linejoin="round">
+    <path fill="#faf9fc" d="M44 110 191 45C210 37 228 53 222 73L174 223C166 248 131 241 138 217L168 134C176 106 157 94 131 106L58 144C32 156 25 121 44 110Z"/>
+    <circle cx="111" cy="164" r="33" fill="#c37afb"/>
+  </g>
+</svg>

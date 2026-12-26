@@ -4,3 +4,15 @@
 .brand{display:inline-flex;gap:8px;align-items:center}.brand svg{width:34px;height:40px}.brand>span{font-size:29px;font-weight:650;letter-spacing:-1.3px;line-height:1}.brand-light{font-weight:350}.brand small{display:block;font-size:7px;letter-spacing:4px;line-height:2.1;text-align:right;font-weight:400}.page-nav{position:absolute;top:0;left:0;right:0;z-index:20;padding:25px var(--pad);display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#08070de6,transparent)}.page-nav nav{display:flex;gap:30px;align-items:center;font-size:11px;color:#b9a6cc}.page-nav nav a:last-child{display:flex;align-items:center;gap:15px;border:1px solid #b88ee440;border-radius:25px;padding:12px 18px}.page-footer{padding:60px var(--pad) 25px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:40px;background:#050408}.page-footer p{font-size:12px;color:#9b88ab;margin-top:20px}.page-footer>div:nth-child(2){display:flex;flex-direction:column;gap:17px;font-size:11px;color:#b6a1c7}.page-footer a{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}.page-footer>div:nth-child(2)>span{font-size:9px;color:#7b668b}.page-footer-bottom{grid-column:1/-1;display:flex;gap:25px;border-top:1px solid var(--line);padding-top:22px;font-size:8px;color:#786287}.page-footer-bottom>span{margin-right:auto}.mini-cta{display:flex;justify-content:space-between;align-items:center;gap:30px;border-top:1px solid var(--line)}.mini-cta h2{margin:0;font-size:clamp(30px,4vw,55px)}.not-found{min-height:80vh;padding-top:180px}.not-found h1{font-size:clamp(40px,6vw,85px);margin:30px 0}
 @media(max-width:760px){:root{--pad:23px}.page-nav{padding-top:22px}.brand>span{font-size:23px}.brand svg{width:28px}.page-nav nav{gap:17px;font-size:9px}.page-nav nav a:first-child{display:none}.page-nav nav a:last-child{padding:9px 12px;gap:8px}.section{padding:65px var(--pad)}.mini-cta{align-items:start;flex-direction:column}.page-footer{grid-template-columns:1fr;gap:25px;padding-top:40px}.page-footer-bottom{flex-wrap:wrap;gap:17px;font-size:7px}.not-found{padding-top:150px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* The mark points up and right. Align the click with its tip, not the dot. */
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  html {
+    --brand-cursor: url('/images/brand/digibuzz-cursor.svg') 28 4;
+    cursor: var(--brand-cursor), auto;
+  }
+  body :is(a[href], button:enabled, summary, [role="button"], .enquiry-choices label, input[type="checkbox"]) {
+    cursor: var(--brand-cursor), pointer;
+  }
+  :is(input:not([type="checkbox"]), textarea, [contenteditable="true"]) { cursor: text; }
+}

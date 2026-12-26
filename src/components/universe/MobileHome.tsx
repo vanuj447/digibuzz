@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Camera, Check,
+  ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Camera, Check, Code2,
   Instagram, MapPin, Menu, MessageCircle, Orbit, PenTool, Phone, Plus, Radio, Sparkles,
   Target, UsersRound, X,
 } from 'lucide-react';
@@ -22,7 +22,7 @@ const links = [
   ['About us', 'about'], ['Services', 'expertise'], ['How we work', 'process'],
   ['Our portfolio', 'work'], ['Our clients', 'clients'], ['Contact', 'contact'],
 ];
-const serviceIcons = [Target, Radio, UsersRound, Camera, Orbit, PenTool];
+const serviceIcons = [Target, Radio, UsersRound, Camera, Orbit, PenTool, Code2];
 const phoneClients = [...clientProfiles].sort((a, b) => a.phoneOrder - b.phoneOrder);
 const motionPreference = '(prefers-reduced-motion: reduce)';
 const number = (i: number) => String(i + 1).padStart(2, '0');

@@ -1,14 +1,14 @@
 'use client';
 import Image from 'next/image';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { ArrowUpRight, ArrowRight, ArrowLeft, Phone, MessageCircle, Instagram, Play, Target, Orbit, Camera, Globe, PenTool, Radio, Sparkles, Compass, Layers } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, ArrowLeft, Phone, MessageCircle, Instagram, Play, Target, Orbit, Camera, Code2, Globe, PenTool, Radio, Sparkles, Compass, Layers } from 'lucide-react';
 import EnquiryForm from './EnquiryForm';
 import BehindTheScenes from './BehindTheScenes';
 import { useSwipe } from '@/lib/useSwipe';
 import Link from 'next/link';
 import { services } from '@/data/services';
 import { site, reels, clientProfiles, process as workflow } from '@/data/site';
-const icons=[Target,Radio,Orbit,Camera,Globe,PenTool];
+const icons=[Target,Radio,Orbit,Camera,Globe,PenTool,Code2];
 const number=(n:number)=>String(n+1).padStart(2,'0');
 const vars=(v:Record<string,string|number>)=>v as CSSProperties;
 export function Arrival({enter}:{enter:()=>void}){return <section className="story-frame new-arrival">
@@ -24,7 +24,7 @@ export function Capabilities({standalone=false}:{standalone?:boolean}){
  const [active,setActive]=useState(0),[expanded,setExpanded]=useState(false);
  const Heading=standalone?'h1':'h2';
  return <section className={`story-frame new-services ${standalone?'services-standalone':''}`}>
- <div className="chapter-title" data-emerge><div><span className="scene-label">SERVICES</span><Heading>What your brand needs.<br/><em>All working together.</em></Heading></div><p>Explore six ways we help you show up, stand out, and connect with the right people.</p></div>
+ <div className="chapter-title" data-emerge><div><span className="scene-label">SERVICES</span><Heading>What your brand needs.<br/><em>All working together.</em></Heading></div><p>From your first ad to your website, we help the right people find you and take the next step.</p></div>
  <div className="services-console"><nav className="services-tabs" data-emerge aria-label="Choose a service">{services.map((service,i)=>{const Symbol=icons[i];return <button key={service.slug} aria-pressed={active===i} aria-controls={`service-${service.slug}`} className={active===i?'is-selected':''} onClick={()=>{setActive(i);setExpanded(false)}}><span>{number(i)}</span><Symbol size={20}/><strong>{service.name}</strong><ArrowUpRight size={16}/></button>})}</nav>
  {services.map((service,i)=>{const Icon=icons[i];return <article id={`service-${service.slug}`} key={service.slug} hidden={active!==i} className="service-sheet" data-emerge><div className="service-sheet-content"><div className="service-sheet-top"><span className="scene-label">{service.name}</span><Icon size={30} strokeWidth={1.3}/></div><h3>{service.short}</h3><p>{service.description}</p><span className="deliverable-label">WHAT WE CAN HELP WITH</span><div className="deliverables">{service.capabilities.map((cap,index)=><div key={cap} hidden={!expanded&&index>=4} style={vars({'--order':index})}><span>{number(index)}</span>{cap}</div>)}</div><div className="service-actions"><button onClick={()=>setExpanded(!expanded)} aria-expanded={expanded}>{expanded?'Show less':'Explore all deliverables'} <ArrowRight size={16}/></button><a href={standalone?'/#contact':'#contact'}>Let’s discuss it <ArrowUpRight size={16}/></a></div></div></article>})}</div>
  <div className="services-locations"><p>Digital marketing for brands in <strong>Karnal, Chandigarh, Delhi and Gurugram (Gurgaon)</strong>. These are our service areas; project scope and shoot locations are agreed with you.</p></div>

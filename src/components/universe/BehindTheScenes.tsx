@@ -42,7 +42,7 @@ function FilmCard({ film, mobile }: { film: Film; mobile: boolean }) {
 
 export default function BehindTheScenes({ mobile = false }: { mobile?: boolean }) {
   return (
-    <div className="shoots" data-emerge data-reveal>
+    <div className="shoots" data-emerge>
       <h3><Clapperboard size={19} />Behind the scenes</h3>
       <div className="shoot-pair">
         {behindTheScenes.map(film => <FilmCard key={film.url} film={film} mobile={mobile} />)}

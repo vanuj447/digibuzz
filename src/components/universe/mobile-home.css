@@ -15,6 +15,33 @@ body:has(.mobile-site) { background: #050407; }
   font: 400 14px/1.6 'Inter Variable', Arial, sans-serif;
   text-align: center;
   overflow: clip;
+  isolation: isolate;
+}
+
+.mobile-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.mobile-sky::before, .mobile-sky::after {
+  content: '';
+  position: absolute;
+  inset: -15% 0;
+}
+.mobile-sky::before {
+  background: url('/images/brand/mobile-starlight.svg') center top / min(100%, 520px) auto repeat;
+  mask-image: linear-gradient(90deg, #000, #0004 28% 72%, #000);
+  opacity: .8;
+}
+.mobile-sky::after {
+  /* Keep the glow's outer edges beyond the viewport throughout the drift. */
+  inset-inline: -10%;
+  background:
+    radial-gradient(ellipse 68% 32% at 8% 24%, #6727ba4a, transparent),
+    radial-gradient(ellipse 60% 27% at 98% 60%, #a139da3d, transparent),
+    radial-gradient(ellipse 55% 26% at 18% 88%, #513dcb38, transparent);
 }
 
 .mobile-site :is(button, a, summary) {
@@ -121,23 +148,28 @@ body:has(.mobile-site) { background: #050407; }
 .mobile-header nav a:last-child { border-bottom: 0; }
 .mobile-header nav svg { color: var(--violet); }
 
-/* Static stars and a fine grid let the artwork carry the first screen. */
 .mobile-site > .mobile-hero {
   isolation: isolate;
-  padding-block: clamp(44px, 14vw, 80px) clamp(60px, 18vw, 92px);
-  background:
-    radial-gradient(ellipse at center 85%, #7230a944, transparent 58%),
-    linear-gradient(#050407, #030206 55%, #090710 91%, #050407);
+  padding-block: clamp(44px, 14vw, 80px) clamp(87px, 28vw, 146px);
+  background: radial-gradient(ellipse 78% 32% at center 70%, #7230a944, transparent 94%);
 }
 
-.mobile-hero::before, .mobile-site #work::after {
+.mobile-wave {
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(99px, 32vw, 165px);
+  pointer-events: none;
+  z-index: -1;
+}
+.mobile-wave::before, .mobile-wave::after {
   content: '';
   position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: url('/images/brand/mobile-starlight.svg') center top / min(100%, 520px) auto repeat;
-  mask-image: linear-gradient(transparent, #000 8%, #000 95%, transparent);
-  pointer-events: none;
+  inset: 0 -15%;
+  background: url('/images/brand/mobile-ribbon.svg') center / 100% 100% no-repeat;
+}
+.mobile-wave::after {
+  transform: scaleX(-1) rotate(-4deg);
+  opacity: .55;
 }
 
 .mobile-tag, .mobile-primary, .mobile-inline-link, .mobile-area, .mobile-contact-links a {
@@ -188,7 +220,6 @@ body:has(.mobile-site) { background: #050407; }
   isolation: isolate;
   background: radial-gradient(ellipse at 50% 53%, #6624a656, transparent 65%);
 }
-.mobile-site #work::after { mask-image: linear-gradient(transparent, #000 32%, #000 72%, transparent); }
 .mobile-showcase { margin-top: 32px; }
 .mobile-triptych {
   aspect-ratio: 1.5;
@@ -243,7 +274,8 @@ body:has(.mobile-site) { background: #050407; }
   font-size: 12px;
   color: #d6afff;
 }
-.mobile-site > #about::before, .mobile-site > #clients::before {
+.mobile-site > #about::before { display: none; }
+.mobile-site > #clients::before {
   height: 2px;
   background: linear-gradient(90deg, transparent, #b789ff38 36%, #bf87ff 46% 54%, #b789ff38 64%, transparent);
   box-shadow: 0 0 17px #b16cff50;
@@ -273,7 +305,7 @@ body:has(.mobile-site) { background: #050407; }
 .mobile-offers a { min-height: 44px; font-weight: 550; }
 
 .mobile-site #process, .mobile-site #contact {
-  background: radial-gradient(ellipse at 90% 40%, #5d248029, transparent 55%);
+  background: radial-gradient(ellipse 68% 40% at 90% 40%, #5d248029, transparent);
 }
 .mobile-process { margin-top: 28px; }
 .mobile-steps {
@@ -417,6 +449,80 @@ body:has(.mobile-site) { background: #050407; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Only the sky and the two strands drift at rest. No per-frame JS or blur. */
+  .mobile-sky::after { animation: sky-drift 12s ease-in-out infinite alternate; }
+  .mobile-wave::before { animation: ribbon-flow 7s ease-in-out infinite alternate; }
+  .mobile-wave::after { animation: ribbon-flow 9s -4s ease-in-out infinite alternate-reverse; }
+  @keyframes sky-drift {
+    from { transform: translate3d(-6%, -7%, 0); opacity: .65; }
+    to { transform: translate3d(7%, 8%, 0); opacity: 1; }
+  }
+  @keyframes ribbon-flow {
+    from { translate: -8% 5%; scale: 1 .78; }
+    to { translate: 8% -1%; scale: 1 1.08; }
+  }
+
+  .mobile-hero > :is(.mobile-tag, h1, p, a) {
+    animation: mobile-rise .65s cubic-bezier(.18,.75,.22,1) backwards;
+  }
+  .mobile-hero > h1 { animation-delay: 65ms; }
+  .mobile-hero > p { animation-delay: 130ms; }
+  .mobile-hero > a { animation-delay: 195ms; }
+  .mobile-offers summary svg:last-child { transition: transform .3s ease; }
+  .mobile-steps [aria-pressed="true"] span:first-child { animation: step-focus .52s ease-out; }
+  @keyframes step-focus {
+    0% { scale: .9; }
+    50% { scale: 1.14; }
+  }
+
+  /* Keep the painted layout in place for focus, touch targets and anchor navigation. */
+  .mobile-site .mobile-in { animation: var(--entrance, mobile-rise) .55s cubic-bezier(.2,.72,.25,1); }
+  .mobile-offers details, .mobile-client-list a { --entrance: mobile-row; }
+  .mobile-site .shoot-card { --entrance: mobile-film; --angle: -12deg; }
+  .mobile-site .shoot-card:nth-child(even) { --angle: 12deg; }
+  .mobile-triptych { --entrance: mobile-spread; }
+  @keyframes mobile-rise {
+    from { opacity: .3; translate: 0 22px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes mobile-row {
+    from { opacity: .35; translate: -18px 12px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes mobile-film {
+    from { opacity: .45; transform: perspective(800px) translateY(26px) rotateY(var(--angle)) scale(.93); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes mobile-spread {
+    from { opacity: .5; transform: perspective(850px) translateY(28px) rotateX(13deg) scale(.83); }
+    to { opacity: 1; transform: none; }
+  }
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 20%) {
+    .mobile-site :is([data-reveal], section > h2, .shoot-card, .enquiry-form) {
+      animation: var(--entrance, mobile-rise) auto cubic-bezier(.2,.65,.28,1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+    .mobile-site :is([data-reveal], .shoot-card, .enquiry-form):focus-within { animation: none; }
+    .mobile-header::before {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: linear-gradient(90deg, #8042dd, #ca87ff 88%, #fff);
+      box-shadow: 0 0 10px #b04eff99;
+      transform-origin: left;
+      animation: mobile-progress auto linear both;
+      animation-timeline: scroll(root);
+    }
+    .mobile-sky::before {
+      animation: mobile-parallax auto linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes mobile-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes mobile-parallax { from { transform: translateY(10%); } to { transform: translateY(-10%); } }
+  }
+
   .mobile-header nav:not([hidden]), .mobile-offers details[open] > div,
   .mobile-site #step-detail p { animation: mobile-enter .32s ease-out; }
   @keyframes mobile-enter {

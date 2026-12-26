@@ -81,8 +81,8 @@ function MobilePortfolio() {
   return (
     <section id="work">
       <h2>Our <em>portfolio</em></h2>
-      <div className="mobile-showcase" data-reveal>
-        <div className="mobile-triptych" role="group" aria-label="Client reels" {...swipe}>
+      <div className="mobile-showcase">
+        <div className="mobile-triptych" data-reveal role="group" aria-label="Client reels" {...swipe}>
           {[-2, -1, 0, 1, 2].map(offset => {
             const index = (active + offset + count) % count;
             const reel = showcaseReels[index];
@@ -114,11 +114,11 @@ function MobileServices() {
     <section id="expertise">
       <h2>Our <em>services</em></h2>
       <p>Choose a service to see what’s included.</p>
-      <div className="mobile-offers" data-reveal>
+      <div className="mobile-offers">
         {services.map((service, i) => {
           const Icon = serviceIcons[i];
           return (
-            <details key={service.slug} name="mobile-services" id={'service-' + service.slug}>
+            <details key={service.slug} data-reveal name="mobile-services" id={'service-' + service.slug}>
               <summary><Icon size={19} />{service.name}<Plus size={18} /></summary>
               <div>
                 <p>{service.description}</p>
@@ -196,29 +196,31 @@ function MobileProcess() {
 export default function MobileHome() {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (matchMedia(motionPreference).matches || !window.IntersectionObserver) return;
+    // Use the browser's scroll timeline where available. Older phones reveal once on entry.
+    if (!window.IntersectionObserver || matchMedia(motionPreference).matches ||
+        CSS.supports('(animation-timeline: view()) and (animation-range: entry 0% cover 20%)')) return;
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        entry.target.animate(
-          [{ opacity: 0.5, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
-          { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' },
-        );
+        entry.target.classList.add('mobile-in');
         observer.unobserve(entry.target);
       }
     });
-    root.current?.querySelectorAll('[data-reveal], section > h2').forEach(el => observer.observe(el));
+    root.current?.querySelectorAll('[data-reveal], section > h2, .shoot-card, .enquiry-form')
+      .forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
   return (
     <div className="mobile-site" ref={root}>
+      <div className="mobile-sky" aria-hidden="true" />
       <MobileHeader />
       <section id="arrival" className="mobile-hero">
         <div className="mobile-tag"><Sparkles size={15} /> Creative agency</div>
         <h1>Make your brand<br /><em>impossible to ignore.</em></h1>
         <p>We turn what makes your brand different into content people watch, share and remember.</p>
         <a className="mobile-primary" href="#expertise">Explore our services <ArrowRight size={16} /></a>
+        <div className="mobile-wave" aria-hidden="true" />
       </section>
 
       <section id="about">
@@ -234,9 +236,9 @@ export default function MobileHome() {
       <section id="clients">
         <h2>Our <em>clients</em></h2>
         <p>Explore the brands we work with on Instagram.</p>
-        <div className="mobile-client-list" data-reveal>
+        <div className="mobile-client-list">
           {phoneClients.map(client => (
-            <a key={client.handle} href={client.url} target="_blank" rel="noreferrer">
+            <a key={client.handle} data-reveal href={client.url} target="_blank" rel="noreferrer">
               <Instagram size={20} /><span>{client.name}<small>@{client.handle}</small></span><ArrowUpRight size={16} />
             </a>
           ))}
@@ -247,7 +249,7 @@ export default function MobileHome() {
         <h2>What do you want<br /> <em>to grow?</em></h2>
         <p>Tell us about your business and the kind of campaign you have in mind.</p>
         <EnquiryForm />
-        <div className="mobile-contact-links">
+        <div className="mobile-contact-links" data-reveal>
           <a href={'https://wa.me/' + site.whatsapp.replace(/\D/g, '')} className="mobile-primary" target="_blank" rel="noreferrer">
             <MessageCircle size={16} /> WhatsApp
           </a>

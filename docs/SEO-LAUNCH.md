@@ -3,12 +3,19 @@
 ## Production deployment
 
 1. Connect digibuzzmarketing.in in Netlify, enable HTTPS, select the non-www hostname as primary, and redirect alternate domains to it. Keep preview deploys out of search. Canonical metadata uses https://digibuzzmarketing.in.
-2. Complete the privacy and terms drafts and confirm the contact details and service areas.
-3. Set NEXT_PUBLIC_SITE_LIVE=true for the production deployment only, then rebuild/deploy. The default false deliberately blocks indexing. Leave branch previews false. Set SITE_URL=https://digibuzzmarketing.in for production form origin validation.
+2. Confirm the published privacy policy, terms, contact details and service areas.
+3. Netlify production builds allow indexing unless NEXT_PUBLIC_SITE_LIVE=false. Other Netlify contexts always block indexing. On other hosts, set NEXT_PUBLIC_SITE_LIVE=true only for production. Rebuild after changes. Set SITE_URL=https://digibuzzmarketing.in for production form origin validation.
 4. Open /robots.txt and confirm Allow: / and Disallow: /api/. Inspect homepage HTML for index,follow and the correct canonical. Check that Netlify does not add an X-Robots-Tag: noindex response header on the primary domain.
 5. Open /sitemap.xml. It should contain the homepage and /digital-marketing, not redirected or draft pages.
 6. Check the favicon in a fresh browser tab. The supplied arrow-and-dot PNG is embedded unchanged in /icon.svg and copied as the Apple touch icon. Browsers and Google can cache an earlier icon.
 7. Test the contact form end to end against your own Google Sheet; check required fields, successful receipt, error handling and mobile scrolling.
+
+## AI search checks
+
+- Check that the live robots.txt permits public pages for OAI-SearchBot, Claude-SearchBot and PerplexityBot. Each group excludes the API. Check the hosting firewall for challenges or blocks on verified search crawlers.
+- Read /digital-marketing with JavaScript disabled. Check the services, answers and contact link, then validate the structured data at https://validator.schema.org/.
+- Visit /llms.txt to check the optional plain-text guide. Keep it out of the sitemap. Google ignores this file for ranking.
+- Submit the same sitemap to Bing Webmaster Tools and Google Search Console. Track real referral visits and enquiries separately from search impressions.
 
 ## Search Console
 

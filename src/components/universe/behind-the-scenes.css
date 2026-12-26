@@ -24,7 +24,7 @@
   margin: 0 0 19px;
   color: #faf6ff;
 }
-.shoots h3 svg, .shoot-caption svg { color: #d3a3ff; flex: none; }
+.shoots h3 svg { color: #d3a3ff; flex: none; }
 .shoot-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -34,14 +34,14 @@
 .shoot-card {
   position: relative;
   min-width: 0;
-  padding: 4px 4px 0;
+  padding: 4px;
   border: 1px solid #d2a7fc70;
   border-radius: 17px;
   background: linear-gradient(140deg, #453157, #170f22 58%, #23142f);
   box-shadow: inset 0 1px #fff3, 0 10px 26px #0005;
   transition: transform .32s ease, border-color .32s;
 }
-.shoot-card :is(button, a) { display: block; width: 100%; border-radius: 12px; }
+.shoot-card :is(button, a):not(.shoot-instagram) { display: block; width: 100%; border-radius: 12px; }
 .shoot-card img {
   display: block;
   width: 100%;
@@ -50,22 +50,21 @@
   object-fit: contain;
   border-radius: 12px;
 }
-.shoot-caption {
-  display: flex;
-  align-items: center;
-  min-height: 42px;
-  gap: 7px;
-  padding: 0 6px;
-  color: #f1e8ff;
-  font-size: clamp(11px, 1vw, 14px);
-  font-weight: 500;
+.shoot-instagram {
+  position: absolute;
+  right: 11px;
+  bottom: 11px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #10091edb;
+  border: 1px solid #dec1ff70;
+  color: #edd9ff;
 }
-.shoot-caption svg:last-child { margin-left: auto; }
+.mobile-site .shoot-instagram { width: 31px; height: 31px; pointer-events: none; }
 .mobile-site .shoots { padding-top: 25px; border-top: 1px solid var(--line); }
-@media (max-width: 360px), (min-width: 761px) and (max-width: 930px) {
-  .shoot-caption { gap: 5px; padding-inline: 3px; }
-  .shoot-caption svg:first-child { display: none; }
-}
 @media (min-width: 761px) {
   .workflow-cinema .workflow-composition {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.09fr);
@@ -103,7 +102,6 @@
   .workflow-cinema .workflow-step-glass { height: 56px; padding: 5px 0 8px; }
   .workflow-cinema .workflow-step { bottom: calc(var(--step) * 12px); }
   .workflow-cinema .workflow-active h3 { font-size: 30px; }
-  .shoot-caption svg:first-child { display: none; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .shoot-card:hover, .shoot-card:focus-within {

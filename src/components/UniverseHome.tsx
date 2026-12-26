@@ -55,7 +55,20 @@ export default function UniverseHome(){
   scrollHeight.current=innerHeight;
   document.documentElement.style.setProperty('--journey-height',`${scrollHeight.current}px`);
   const measure=()=>{target=Math.min(6.6,Math.max(0,scrollY/(scrollHeight.current*1.35)))};
-  const resize=()=>{if(innerWidth!==width||innerWidth>760){const position=target;width=innerWidth;scrollHeight.current=innerHeight;document.documentElement.style.setProperty('--journey-height',`${scrollHeight.current}px`);window.scrollTo({top:position*scrollHeight.current*1.35,behavior:'instant'});}measure();};measure();journey.current=target;
+  const resize=()=>{if(innerWidth!==width||innerWidth>760){const position=target;width=innerWidth;scrollHeight.current=innerHeight;document.documentElement.style.setProperty('--journey-height',`${scrollHeight.current}px`);window.scrollTo({top:position*scrollHeight.current*1.35,behavior:'instant'});}measure();};
+  // Resolve incoming links after the desktop track mounts and the intro releases the scroll lock.
+  const followFragment=()=>{
+   const destination=chapters.findIndex(([,id])=>window.location.hash==='#'+id);
+   if(destination<0)return;
+   window.scrollTo({top:destination*scrollHeight.current*1.35+(destination?1:0),behavior:'instant'});
+   measure();
+   journey.current=target;
+  };
+  if(opened){
+   followFragment();
+   window.addEventListener('hashchange',followFragment);
+  }
+  measure();journey.current=target;
   const draw=(now:number)=>{raf=requestAnimationFrame(draw);if(document.hidden)return;const dt=Math.min(50,now-last);last=now;
    const transfer=navigation.current;let transferExit=0;
    if(transfer){const elapsed=now-transfer.started;
@@ -73,7 +86,7 @@ export default function UniverseHome(){
    const exit=transfer&&!transfer.switched?transferExit:i===6?0:Math.min(1,Math.max(0,(fraction-(i===0?.35:.78))/(i===0?.5:.22)));
    if(panel.current){panel.current.style.setProperty('--departure',String(reduced.matches?0:exit));panel.current.style.setProperty('--passage',String(fraction));panel.current.inert=!!transfer||exit>.92||!opened;}
    if(meter.current)meter.current.style.transform=`scaleX(${p/6.6})`;
-  };raf=requestAnimationFrame(draw);window.addEventListener('scroll',measure,{passive:true});window.addEventListener('resize',resize);return()=>{cancelAnimationFrame(raf);window.removeEventListener('scroll',measure);window.removeEventListener('resize',resize)};
+  };raf=requestAnimationFrame(draw);window.addEventListener('scroll',measure,{passive:true});window.addEventListener('resize',resize);return()=>{cancelAnimationFrame(raf);window.removeEventListener('scroll',measure);window.removeEventListener('resize',resize);window.removeEventListener('hashchange',followFragment)};
  },[opened]);
  useEffect(()=>{const follow=(event:MouseEvent)=>{const anchor=(event.target as Element).closest?.('a[href^="#"]');const index=chapters.findIndex(([,id])=>anchor?.getAttribute('href')===`#${id}`);if(index>=0){event.preventDefault();go(index)}};document.addEventListener('click',follow);return()=>document.removeEventListener('click',follow)},[go]);
  useEffect(()=>{const close=(e:KeyboardEvent)=>{if(e.key==='Escape')setMenu(false);};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close);},[]);

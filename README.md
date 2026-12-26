@@ -50,7 +50,7 @@ npm run build
 
 Import this GitHub repository into Netlify and select the `main` branch. `netlify.toml` configures Node 22, `npm run build`, and the `.next` publish directory. Netlify automatically installs its Next.js adapter; do not choose static export or add an SPA catch-all redirect. The lockfile pins dependencies for reproducible installs.
 
-The homepage needs no environment secrets. The enquiry form requires `GOOGLE_SHEETS_WEB_APP_URL` and `GOOGLE_SHEETS_SHARED_SECRET`; follow `integrations/google-sheets/README.md`. For the production domain, set `NEXT_PUBLIC_SITE_LIVE=true` in Netlify and redeploy to enable search indexing. Canonical URLs use `https://digibuzzmarketing.in` in `src/data/site.ts`; change that value if your final domain differs. Preview deployments should keep indexing disabled.
+The homepage needs no environment secrets. The enquiry form requires `GOOGLE_SHEETS_WEB_APP_URL` and `GOOGLE_SHEETS_SHARED_SECRET`; follow `integrations/google-sheets/README.md`. Netlify production builds allow indexing by default. Set `NEXT_PUBLIC_SITE_LIVE=false` to disable indexing. Other hosts require `NEXT_PUBLIC_SITE_LIVE=true` to opt in. Canonical URLs use `https://digibuzzmarketing.in` in `src/data/site.ts`; change that value if your final domain differs. Preview deployments should keep indexing disabled.
 
 The optional `/api/leads` route is separate from the WhatsApp form. To enable it, configure Turnstile and an email or webhook delivery provider using `.env.example`, with `SITE_URL` set to the deployed origin. Store secrets only in Netlify environment variables. Never commit `.env` files or GitHub tokens.
 

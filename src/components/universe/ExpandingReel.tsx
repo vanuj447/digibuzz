@@ -38,6 +38,6 @@ export default function ExpandingReel({film,origin,onClose}:{film:typeof behindT
   <header><span>BEHIND THE SCENES</span><button autoFocus onClick={close} aria-label="Close video"><X size={20}/></button></header>
   <video ref={video} src={film.video} poster={film.poster} controls={settled} playsInline preload="metadata" aria-label={film.alt}/>
   {blocked&&<button className="reel-start-sound" onClick={()=>{void video.current?.play().then(()=>setBlocked(false)).catch(()=>{});}}><Play size={20}/> Play video with sound</button>}
-  <footer><span>{film.title}</span><a href={film.url} target="_blank" rel="noreferrer"><Instagram size={15}/> Open in Instagram <ArrowUpRight size={15}/></a></footer>
+  <footer><a href={film.url} target="_blank" rel="noreferrer"><Instagram size={15}/> Open in Instagram <ArrowUpRight size={15}/></a></footer>
  </dialog>,document.body);
 }

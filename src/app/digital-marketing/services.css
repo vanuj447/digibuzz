@@ -3,3 +3,39 @@
 .services-page .chapter-title h1{font-size:clamp(32px,4vw,58px);line-height:1.1;letter-spacing:-.04em;font-weight:500;margin:0}.services-page .chapter-title h1 em{color:#c4abe4;font-style:normal}
 .services-page button{cursor:pointer}.services-page .services-locations{margin-top:28px}
 @media(max-width:760px){.services-page{padding:110px 22px 45px}.services-page .services-standalone{padding:0}.services-page .chapter-title h1{font-size:32px}}
+
+.services-questions {
+  display: grid;
+  grid-template-columns: minmax(230px, .85fr) minmax(0, 1.5fr);
+  gap: 25px;
+  max-width: 1400px;
+  margin: clamp(36px, 6vw, 76px) auto 0;
+  padding-inline: 4px;
+}
+.services-questions h2 { margin: 0; font-size: clamp(24px, 3vw, 38px); font-weight: 500; letter-spacing: -.04em; }
+.services-questions details { border-top: 1px solid #b598d140; }
+.services-questions summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.4;
+  list-style: none;
+}
+.services-questions summary::-webkit-details-marker { display: none; }
+.services-questions summary::after { content: '+'; color: #cca5ff; font-size: 22px; line-height: 1; }
+.services-questions details[open] summary::after { content: '−'; }
+.services-questions p { max-width: 65ch; margin: -6px 24px 22px 0; color: #c6b9d4; font-size: 15px; line-height: 1.65; }
+.services-questions a { display: inline-flex; gap: 12px; align-items: center; min-height: 44px; color: #d5b1ff; }
+@media (max-width: 760px) {
+  .services-questions { grid-template-columns: 1fr; gap: 16px; padding: 0; }
+  .services-questions p { margin-right: 0; font-size: 14px; }
+}
+@media (scripting: none) {
+  .services-page .services-console { display: grid; grid-template-columns: 1fr; }
+  .services-page .services-tabs, .services-page .service-actions button { display: none; }
+  .services-page .service-sheet[hidden] { display: block; }
+  .services-page .deliverables [hidden] { display: flex; }
+}

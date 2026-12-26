@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { ArrowUpRight, Clapperboard, Instagram } from 'lucide-react';
+import { Clapperboard, Instagram } from 'lucide-react';
 import { behindTheScenes } from '@/data/site';
 import ExpandingReel from './ExpandingReel';
 import './behind-the-scenes.css';
@@ -16,15 +16,13 @@ function FilmCard({ film, mobile }: { film: Film; mobile: boolean }) {
   const poster = <Image src={film.poster} alt={film.alt} width={360} height={640}
     sizes="(max-width: 760px) 43vw, 260px" unoptimized />;
   const linkLabel = 'Watch ' + film.title + ' behind the scenes on Instagram';
-  const caption = <span className="shoot-caption">
-    <Instagram size={15} /><span>{film.title}</span><ArrowUpRight size={15} />
-  </span>;
+  const icon = <Instagram size={17} aria-hidden="true" />;
 
   return (
     <div className="shoot-card" ref={origin} style={playing ? { opacity: 0 } : undefined}>
       {mobile ? (
         <a href={film.url} aria-label={linkLabel} target="_blank" rel="noreferrer">
-          {poster}{caption}
+          {poster}<span className="shoot-instagram">{icon}</span>
         </a>
       ) : (
         <>
@@ -32,7 +30,7 @@ function FilmCard({ film, mobile }: { film: Film; mobile: boolean }) {
             aria-haspopup="dialog" onClick={() => flushSync(() => setPlaying(true))}>
             {poster}
           </button>
-          <a href={film.url} aria-label={linkLabel} target="_blank" rel="noreferrer">{caption}</a>
+          <a className="shoot-instagram" href={film.url} aria-label={linkLabel} target="_blank" rel="noreferrer">{icon}</a>
           {playing && <ExpandingReel film={film} origin={origin} onClose={() => setPlaying(false)} />}
         </>
       )}

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Navigation, Footer } from '@/components/Shell';
 import { site } from '@/data/site';
+import { indexable } from '@/lib/indexing';
 import '@fontsource-variable/space-grotesk';
 import './globals.css';
 import './universe.css';
@@ -13,7 +14,7 @@ export const metadata:Metadata={
  twitter:{card:'summary_large_image',title:site.name,description:site.description,images:['/opengraph-image']},
  icons:{shortcut:'/images/brand/digibuzz-symbol.png'},
  verification:{google:process.env.GOOGLE_SITE_VERIFICATION||undefined},
- robots:process.env.NEXT_PUBLIC_SITE_LIVE==='true'?{index:true,follow:true,googleBot:{index:true,follow:true,'max-image-preview':'large','max-snippet':-1,'max-video-preview':-1}}:{index:false,follow:false}
+ robots:indexable?{index:true,follow:true,googleBot:{index:true,follow:true,'max-image-preview':'large','max-snippet':-1,'max-video-preview':-1}}:{index:false,follow:false}
 };
 export const viewport:Viewport={themeColor:'#08070d'};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><a href="#main" className="skip-link">Skip to content</a><Navigation/><main id="main">{children}</main><Footer/></body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en-IN"><body><a href="#main" className="skip-link">Skip to content</a><Navigation/><main id="main">{children}</main><Footer/></body></html>}

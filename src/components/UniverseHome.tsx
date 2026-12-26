@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
+import Link from 'next/link';
 import { ArrowDown, ArrowUpRight, X } from 'lucide-react';
 import { Brand } from './Shell';
 import UniverseScene from './UniverseScene';
@@ -8,7 +9,7 @@ import ChapterEntrance from './universe/ChapterEntrance';
 import { reels } from '@/data/site';
 import { getJourneyState } from '@/lib/journey';
 import { Arrival, Studio, Capabilities, Process, Work, Clients, Contact } from './universe/StoryChapters';
-const chapters=[['Home','arrival'],['The DigiBuzz difference','about'],['Services','expertise'],['How we work','process'],['Work that speaks','work'],['Our clients','clients'],['Contact us','contact']];
+const chapters=[['Home','arrival'],['The DigiBuzz difference','about'],['Services','expertise'],['How we work','process'],['Our portfolio','work'],['Our clients','clients'],['Contact us','contact']];
 export default function UniverseHome(){
  const [stage,setStage]=useState(0),[menu,setMenu]=useState(false),[ready,setReady]=useState(false),[opened,setOpened]=useState(false);
  const scrollHeight=useRef(0);
@@ -78,8 +79,8 @@ export default function UniverseHome(){
  useEffect(()=>{const close=(e:KeyboardEvent)=>{if(e.key==='Escape')setMenu(false);};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close);},[]);
  useEffect(()=>{if(!ready)return;const images:HTMLImageElement[]=[];const timer=setTimeout(()=>{reels.forEach(reel=>{if(reel.thumbnail){const image=new window.Image();image.decoding='async';image.src=reel.thumbnail;images.push(image);}});},500);return()=>clearTimeout(timer);},[ready]);
  return <div className={`universe universe-chapter-${stage} ${opened?'experience-open':'experience-loading'}`}><UniverseScene journey={journey} fusion={fusion} launched={launched} onReady={onReady}/><Startup ready={ready} onComplete={onComplete}/><div className="universe-vignette"/><div className="universe-grain" aria-hidden="true"/>
- <header className="universe-nav"><button aria-label="Return to the beginning" onClick={()=>go(0)}><Brand/></button><nav aria-label="Main navigation"><button onClick={()=>go(1)}>The DigiBuzz difference</button><a href="/digital-marketing" onClick={openServices}>Services</a><button onClick={()=>go(4)}>Work that speaks</button><button onClick={()=>go(6)} className="nav-contact">Contact us <ArrowUpRight size={13}/></button></nav><button className="universe-index" aria-expanded={menu} aria-label={menu?'Close chapter menu':'Open chapter menu'} onClick={()=>setMenu(!menu)}>{menu?<X size={19}/>:<><i/><i/></>}</button></header>
- {menu&&<nav className="universe-menu" aria-label="Journey chapters">{chapters.map(([label],i)=>i===2?<a key={label} href="/digital-marketing" onClick={openServices}><span>03</span>Services<ArrowUpRight size={17}/></a>:<button key={label} onClick={()=>go(i)}><span>0{i+1}</span>{label}<ArrowUpRight size={17}/></button>)}</nav>}
+ <header className="universe-nav"><button aria-label="Return to the beginning" onClick={()=>go(0)}><Brand/></button><nav aria-label="Main navigation"><button onClick={()=>go(1)}>The DigiBuzz difference</button><Link prefetch={false} href="/digital-marketing" onClick={openServices}>Services</Link><button onClick={()=>go(4)}>Our portfolio</button><button onClick={()=>go(6)} className="nav-contact">Contact us <ArrowUpRight size={13}/></button></nav><button className="universe-index" aria-expanded={menu} aria-label={menu?'Close chapter menu':'Open chapter menu'} onClick={()=>setMenu(!menu)}>{menu?<X size={19}/>:<><i/><i/></>}</button></header>
+ {menu&&<nav className="universe-menu" aria-label="Journey chapters">{chapters.map(([label],i)=>i===2?<Link prefetch={false} key={label} href="/digital-marketing" onClick={openServices}><span>03</span>Services<ArrowUpRight size={17}/></Link>:<button key={label} onClick={()=>go(i)}><span>0{i+1}</span>{label}<ArrowUpRight size={17}/></button>)}</nav>}
  <div className={`scene-viewport scene-${stage}`} ref={panel}>
  <ChapterEntrance stage={stage} panel={panel} opened={opened}/>
  {stage===0?<Arrival enter={()=>go(1)}/>:stage===1?<Studio next={()=>go(2)}/>:stage===2?<Capabilities/>:stage===3?<Process/>:stage===4?<Work/>:stage===5?<Clients/>:<Contact replay={()=>go(0)}/>}

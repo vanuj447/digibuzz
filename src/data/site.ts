@@ -24,7 +24,40 @@ export const reels: Reel[] = [
   { title: 'Client reel 08', url: 'https://www.instagram.com/reel/DYoj5ruRJZP/', thumbnail: '/images/reels/DYoj5ruRJZP.jpg' },
   { title: 'Client reel 09', url: 'https://www.instagram.com/reel/DbSys5TpdIp/', thumbnail: '/images/reels/DbSys5TpdIp.jpg' },
   { title: 'Client reel 10', url: 'https://www.instagram.com/reel/Dca4g7SMbdU/', thumbnail: '/images/reels/Dca4g7SMbdU.jpg' },
+  { title: 'Client reel 11', url: 'https://www.instagram.com/reel/Dg6-01wxBpq/', thumbnail: '/images/reels/Dg6-01wxBpq.jpg' },
+  { title: 'Client reel 12', url: 'https://www.instagram.com/reel/DhUtuC7Bc9w/', thumbnail: '/images/reels/DhUtuC7Bc9w.jpg' },
+  { title: 'Client reel 13', url: 'https://www.instagram.com/reel/DhUf9BOzuR6/', thumbnail: '/images/reels/DhUf9BOzuR6.jpg' },
+  { title: 'Client reel 14', url: 'https://www.instagram.com/reel/DhIzoDsBOWe/', thumbnail: '/images/reels/DhIzoDsBOWe.jpg' },
+  { title: 'Client reel 15', url: 'https://www.instagram.com/reel/Dg61T1qT0c4/', thumbnail: '/images/reels/Dg61T1qT0c4.jpg' },
+  { title: 'Gala Deventure wedding venue', url: 'https://www.instagram.com/reel/DfuJ6BHA5i4/', thumbnail: '/images/reels/DfuJ6BHA5i4.jpg' },
+  { title: 'Gala Deventure guest welcome', url: 'https://www.instagram.com/reel/DfR1oBSgpsf/', thumbnail: '/images/reels/DfR1oBSgpsf.jpg' },
 ];
 
-// Client relationships supplied by the business owner; labels retain the supplied handles.
-export const clientProfiles = [{"handle": "galadeventurekarnal", "url": "https://www.instagram.com/galadeventurekarnal/"}, {"handle": "theruttba", "url": "https://www.instagram.com/theruttba/"}, {"handle": "ainakvala.official", "url": "https://www.instagram.com/ainakvala.official/"}, {"handle": "arora_foldingfurniture", "url": "https://www.instagram.com/arora_foldingfurniture/"}, {"handle": "3rfitnesskarnal", "url": "https://www.instagram.com/3rfitnesskarnal/"}, {"handle": "linoperros", "url": "https://www.instagram.com/linoperros/"}, {"handle": "ddecor367", "url": "https://www.instagram.com/ddecor367/"}];
+export const behindTheScenes = [
+  {
+    title: 'On location',
+    alt: 'DigiBuzz crew filming at an event venue',
+    url: 'https://www.instagram.com/reel/DebA_yyAonB/',
+    poster: '/images/reels/DebA_yyAonB.jpg',
+    video: '/videos/behind-the-scenes.mp4',
+  },
+  {
+    title: '3R Fitness',
+    alt: 'DigiBuzz filming a campaign on the gym floor at 3R Fitness',
+    url: 'https://www.instagram.com/reel/DY4xEB7TMBJ/',
+    poster: '/images/reels/DY4xEB7TMBJ.jpg',
+    video: '/videos/behind-the-scenes-3r-fitness.mp4',
+  },
+];
+
+export const clientProfiles = [
+  { name: 'Gala Deventure', handle: 'galadeventurekarnal', phoneOrder: 4 },
+  { name: 'The Ruttba', handle: 'theruttba', phoneOrder: 5 },
+  { name: 'Ainakvala', handle: 'ainakvala.official', phoneOrder: 7 },
+  { name: 'Arora Folding Furniture', handle: 'arora_foldingfurniture', phoneOrder: 8 },
+  { name: '3R Fitness', handle: '3rfitnesskarnal', phoneOrder: 6 },
+  { name: 'Lino Perros', handle: 'linoperros', phoneOrder: 1 },
+  { name: 'D’Decor', handle: 'ddecor367', phoneOrder: 9 },
+  { name: 'Pistevo Lifestyle', handle: 'pistevo_lifestyle', phoneOrder: 2 },
+  { name: 'Mount Sinai School, Karnal', handle: 'mount.sinai.school.karnal', phoneOrder: 3 },
+].map(client => ({ ...client, url: 'https://www.instagram.com/' + client.handle + '/' }));

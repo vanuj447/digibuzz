@@ -1,9 +1,10 @@
 'use client';
 import { useLayoutEffect, useRef, useState, type RefObject, type CSSProperties } from 'react';
+import type { behindTheScenes } from '@/data/site';
 import { createPortal } from 'react-dom';
 import { ArrowUpRight, Instagram, Play, X } from 'lucide-react';
 
-export default function ExpandingReel({origin,onClose}:{origin:RefObject<HTMLDivElement|null>;onClose:()=>void}){
+export default function ExpandingReel({film,origin,onClose}:{film:typeof behindTheScenes[number];origin:RefObject<HTMLDivElement|null>;onClose:()=>void}){
  const dialog=useRef<HTMLDialogElement>(null),video=useRef<HTMLVideoElement>(null),closing=useRef(false);
  const [settled,setSettled]=useState(false),[blocked,setBlocked]=useState(false);
  const close=()=>{
@@ -21,7 +22,6 @@ export default function ExpandingReel({origin,onClose}:{origin:RefObject<HTMLDiv
   // so audible playback is requested before animation promises lose activation.
   const player=video.current;
   if(player){player.muted=false;void player.play().catch(()=>setBlocked(true));}
-  const originalVisibility=source.style.visibility;source.style.visibility='hidden';
   const dx=from.left-to.left,dy=from.top-to.top,sx=from.width/to.width,sy=from.height/to.height;
   const animation=panel.animate([
    {transform:`perspective(1400px) translate3d(${dx}px,${dy}px,0) scale(${sx},${sy}) rotateY(0deg) rotateZ(0deg)`,borderRadius:'19px',offset:0,easing:'cubic-bezier(.4,0,.3,1)'},
@@ -31,13 +31,13 @@ export default function ExpandingReel({origin,onClose}:{origin:RefObject<HTMLDiv
   ],{duration:reduced?0:1150,fill:'both'});
   let cancelled=false;
   animation.finished.then(()=>{if(cancelled)return;setSettled(true);}).catch(()=>{});
-  return()=>{cancelled=true;animation.cancel();source.style.visibility=originalVisibility;panel.close();};
+  return()=>{cancelled=true;animation.cancel();panel.close();};
  },[origin]);
- return createPortal(<dialog ref={dialog} className="reel-cinema" aria-label="DigiBuzz behind the scenes video" onCancel={event=>{event.preventDefault();close();}} onClick={event=>{if(event.target===event.currentTarget){const r=event.currentTarget.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close();}}}>
+ return createPortal(<dialog ref={dialog} className="reel-cinema" aria-label={film.title + " behind the scenes"} onCancel={event=>{event.preventDefault();close();}} onClick={event=>{if(event.target===event.currentTarget){const r=event.currentTarget.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close();}}}>
   <div className="reel-particle-shell" aria-hidden="true">{Array.from({length:64},(_,i)=>{const theta=i*2.399963,r=Math.sqrt((i+.5)/64)*48;return <i key={i} style={{'--px':`${50+Math.cos(theta)*r}%`,'--py':`${50+Math.sin(theta)*r}%`,'--dx':`${Math.cos(theta)*240}px`,'--dy':`${Math.sin(theta)*280}px`,'--delay':`${(i%8)*22}ms`} as CSSProperties}/>})}<span/><span/><span/></div>
   <header><span>BEHIND THE SCENES</span><button autoFocus onClick={close} aria-label="Close video"><X size={20}/></button></header>
-  <video ref={video} src="/videos/behind-the-scenes.mp4" poster="/images/reels/DebA_yyAonB.jpg" controls={settled} playsInline preload="metadata" aria-label="DigiBuzz team behind the scenes"/>
+  <video ref={video} src={film.video} poster={film.poster} controls={settled} playsInline preload="metadata" aria-label={film.alt}/>
   {blocked&&<button className="reel-start-sound" onClick={()=>{void video.current?.play().then(()=>setBlocked(false)).catch(()=>{});}}><Play size={20}/> Play video with sound</button>}
-  <footer><span>DIGIBUZZ · BEHIND THE SCENES</span><a href="https://www.instagram.com/reel/DebA_yyAonB/" target="_blank" rel="noreferrer"><Instagram size={15}/> Open in Instagram <ArrowUpRight size={15}/></a></footer>
+  <footer><span>{film.title}</span><a href={film.url} target="_blank" rel="noreferrer"><Instagram size={15}/> Open in Instagram <ArrowUpRight size={15}/></a></footer>
  </dialog>,document.body);
 }

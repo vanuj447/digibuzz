@@ -17,7 +17,7 @@ export default function ChapterEntrance({stage,panel,opened}:{stage:number;panel
    if(stage===5||innerWidth<=760){
     // Analytic card outlines avoid a screen-sized canvas readback on galaxy entry.
     const targets:number[]=[];
-    host.querySelectorAll<HTMLElement>(stage===5?'.client-orbit-card':'h1,h2,.service-sheet,.workflow-film-shell,.work-screen-active,.enquiry-form').forEach(card=>{
+    host.querySelectorAll<HTMLElement>(stage===5?'.client-orbit-card':'h1,h2,.service-sheet,.shoot-card,.work-screen-active,.enquiry-form').forEach(card=>{
      if(stage===5&&Number(card.style.getPropertyValue('--orbit-opacity'))<.1)return;
      const r=card.getBoundingClientRect(),inset=12;
      for(let x=r.left+inset;x<r.right-inset;x+=5)targets.push(x,r.top,x,r.bottom);
@@ -41,7 +41,7 @@ export default function ChapterEntrance({stage,panel,opened}:{stage:number;panel
      }
     }
    });
-   host.querySelectorAll('article,.service-sheet,.work-screen,.enquiry-form,.workflow-film-shell,.client-orbit-card.is-front').forEach(node=>{
+   host.querySelectorAll('article,.service-sheet,.work-screen,.enquiry-form,.shoot-card,.client-orbit-card.is-front').forEach(node=>{
     const r=node.getBoundingClientRect();if(r.bottom<80||r.top>height-55)return;ink.beginPath();ink.roundRect(r.left,r.top,r.width,r.height,10);ink.stroke();
    });
    const pixels=ink.getImageData(0,0,canvas.width,canvas.height).data,targets:number[]=[];
